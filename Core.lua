@@ -5,8 +5,28 @@ ns.VERSION = "0.2.0"
 
 local HOUR = 60 * 60
 local DAY = 24 * HOUR
-local DATABASE_VERSION = 4
+local DATABASE_VERSION = 5
 local DEFAULT_ITEMS = {
+    ["3577"] = {
+        itemID = 3577,
+        name = "Gold Bar",
+        cooldownSeconds = 1 * HOUR,
+        spellID = 11479,
+        profession = "Alchemy",
+        reagents = "1 Iron Bar",
+        recipeSource = "Alchemist Pestlezugg in Gadgetzan, or the Auction House",
+        enabled = true,
+    },
+    ["6037"] = {
+        itemID = 6037,
+        name = "Truesilver Bar",
+        cooldownSeconds = 1 * HOUR,
+        spellID = 11480,
+        profession = "Alchemy",
+        reagents = "1 Mithril Bar",
+        recipeSource = "Alchemist Pestlezugg in Gadgetzan, or the Auction House",
+        enabled = true,
+    },
     ["12360"] = {
         itemID = 12360,
         name = "Arcanite Bar",
@@ -14,7 +34,7 @@ local DEFAULT_ITEMS = {
         spellID = 17187,
         profession = "Alchemy",
         reagents = "1 Thorium Bar + 1 Arcane Crystal",
-        recipeSource = "Alchemist Pestlezugg in Gadgetzan for 5g, or the Auction House",
+        recipeSource = "Alchemist Pestlezugg in Gadgetzan, or the Auction House",
         cooldownGroup = "alchemy-transmute",
         enabled = true,
     },
@@ -36,7 +56,7 @@ local DEFAULT_ITEMS = {
         spellID = 18560,
         profession = "Tailoring",
         reagents = "2 Felcloth at a moonwell",
-        recipeSource = "Pattern: Mooncloth from Qia in Everlook for 20g",
+        recipeSource = "Pattern: Mooncloth from Qia in Everlook, or the Auction House",
         enabled = true,
     },
     ["251290"] = {
@@ -46,7 +66,7 @@ local DEFAULT_ITEMS = {
         spellID = 1317279,
         profession = "Alchemy",
         reagents = "1 Heavy Thorium Bar + 1 Fel Crystal",
-        recipeSource = "Rare drop from Felguard Sentinel or Mazzogore in Hyjal, or the Auction House",
+        recipeSource = "Rare drop from Felguard Sentinel, or Mazzogore in Hyjal, or the Auction House",
         cooldownGroup = "alchemy-transmute",
         enabled = true,
     },
@@ -152,7 +172,7 @@ local function ensureDatabase()
     local shouldSeedDefaults = not db.defaultsInitialized
     for itemKey, defaultItem in pairs(DEFAULT_ITEMS) do
         if type(db.items[itemKey]) ~= "table" then
-            if shouldSeedDefaults then
+            if shouldSeedDefaults or previousVersion < 6 then
                 db.items[itemKey] = copyTable(defaultItem)
             end
         else
