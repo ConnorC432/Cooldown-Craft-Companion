@@ -61,5 +61,6 @@ The addon comes pre-configured with common profession cooldowns:
 | **Legionite Bar**         | Alchemy        |   47 hours |
 | **Refined Deeprock Salt** | Leatherworking |   71 hours |
 | **Mooncloth**             | Tailoring      |   95 hours |
+| **Dedicated Study**       | Legacy         |   23 hours |
 
 *Note: Arcanite Bar and Legionite Bar share the Alchemy transmute cooldown, so crafting either one will track the shared timer.*
