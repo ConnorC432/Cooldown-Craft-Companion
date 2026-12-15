@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Cooldown Craft Companion
+## Notes: Tracks cooldown crafts and exports calendar reminders.
+## Author: ConnorC432
+## Version: 0.1.0
+## SavedVariables: CooldownCraftDB
+## AllowLoadGameType: Camelot
+
+Core.lua
+UI.lua
