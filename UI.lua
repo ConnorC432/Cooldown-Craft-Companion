@@ -3,6 +3,66 @@ local ADDON_NAME, ns = ...
 local mainFrame
 local exportFrame
 local rows = {}
+local skin
+
+local function applySkinToButton(button)
+    if skin and skin.Button and button then
+        skin.Button(button)
+    end
+end
+
+local function applySkinToFrame(frame, isExport)
+    if not skin or not frame then return end
+    if skin.Shell then
+        skin.Shell(frame)
+    end
+    if frame.CloseButton and skin.CloseButton then
+        skin.CloseButton(frame.CloseButton)
+    elseif frame.Close and skin.CloseButton then
+        skin.CloseButton(frame.Close)
+    end
+    if frame.Inset and skin.Inset then
+        skin.Inset(frame.Inset)
+    end
+    if frame.scroll and skin.ScrollBar then
+        local scrollBar = frame.scroll.ScrollBar or (frame.scroll.GetName and _G[frame.scroll:GetName() .. "ScrollBar"])
+        if scrollBar then
+            skin.ScrollBar(scrollBar)
+        end
+    end
+    if frame.scrollBar and skin.ScrollBar then
+        skin.ScrollBar(frame.scrollBar)
+    end
+end
+
+local function registerEllesmereUISkin()
+    if EllesmereUI and EllesmereUI.RegisterSkin then
+        EllesmereUI.RegisterSkin(ADDON_NAME, function(S)
+            skin = S
+            if mainFrame then
+                applySkinToFrame(mainFrame, false)
+                if mainFrame.googleAll then applySkinToButton(mainFrame.googleAll) end
+                if mainFrame.icsAll then applySkinToButton(mainFrame.icsAll) end
+                if mainFrame.close then applySkinToButton(mainFrame.close) end
+            end
+            if exportFrame then
+                applySkinToFrame(exportFrame, true)
+                if exportFrame.editBox and skin.EditBox then
+                    skin.EditBox(exportFrame.editBox)
+                end
+                if exportFrame.selectButton then applySkinToButton(exportFrame.selectButton) end
+                if exportFrame.closeButton then applySkinToButton(exportFrame.closeButton) end
+            end
+            for _, row in ipairs(rows) do
+                if row.google then applySkinToButton(row.google) end
+                if row.ics then applySkinToButton(row.ics) end
+                if row.reset then applySkinToButton(row.reset) end
+            end
+        end)
+    end
+end
+
+registerEllesmereUISkin()
 
 local function setFrameTitle(frame, title)
     if frame.TitleText then
@@ -14,6 +74,7 @@ local function createButton(parent, text, width)
     local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     button:SetSize(width or 90, 24)
     button:SetText(text)
+    applySkinToButton(button)
     return button
 end
 
@@ -53,6 +114,7 @@ local function showExport(title, content)
         local scroll = CreateFrame("ScrollFrame", nil, exportFrame, "UIPanelScrollFrameTemplate")
         scroll:SetPoint("TOPLEFT", 16, -62)
         scroll:SetPoint("BOTTOMRIGHT", -34, 48)
+        exportFrame.scroll = scroll
 
         local edit = CreateFrame("EditBox", nil, scroll)
         edit:SetMultiLine(true)
@@ -74,12 +136,19 @@ local function showExport(title, content)
             edit:SetFocus()
             edit:HighlightText()
         end)
+        exportFrame.selectButton = selectButton
 
         local closeButton = createButton(exportFrame, "Close", 90)
         closeButton:SetPoint("BOTTOMRIGHT", -16, 16)
         closeButton:SetScript("OnClick", function()
             exportFrame:Hide()
         end)
+        exportFrame.closeButton = closeButton
+
+        applySkinToFrame(exportFrame, true)
+        if skin and skin.EditBox then
+            skin.EditBox(edit)
+        end
     end
 
     setFrameTitle(exportFrame, title)
@@ -218,6 +287,7 @@ local function createMainFrame()
     local scroll = CreateFrame("ScrollFrame", nil, mainFrame, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 16, -68)
     scroll:SetPoint("BOTTOMRIGHT", -34, 64)
+    mainFrame.scroll = scroll
 
     local content = CreateFrame("Frame", nil, scroll)
     content:SetWidth(580)
@@ -235,18 +305,23 @@ local function createMainFrame()
             ns.Print("There are no recorded cooldowns to export.")
         end
     end)
+    mainFrame.googleAll = googleAll
 
     local icsAll = createButton(mainFrame, "ICS all", 84)
     icsAll:SetPoint("LEFT", googleAll, "RIGHT", 8, 0)
     icsAll:SetScript("OnClick", function()
         showExport("iCalendar (.ics) export", ns.GetAllICS())
     end)
+    mainFrame.icsAll = icsAll
 
     local close = createButton(mainFrame, "Close", 84)
     close:SetPoint("BOTTOMRIGHT", -16, 22)
     close:SetScript("OnClick", function()
         mainFrame:Hide()
     end)
+    mainFrame.close = close
+
+    applySkinToFrame(mainFrame, false)
 
     mainFrame:SetScript("OnShow", refreshRows)
     mainFrame:SetScript("OnUpdate", function(self, elapsed)
