@@ -1,9 +1,10 @@
 stages:
+  - build
   - release
 
-release_job:
-  stage: release
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
+build_job:
+  stage: build
+  image: alpine:latest
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
   before_script:
@@ -18,6 +19,22 @@ release_job:
     - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "CooldownCraftCompanion-${VERSION}.zip" "${PACKAGE_URL}"'
     - 'echo "VERSION=${VERSION}" >> release.env'
     - 'echo "PACKAGE_URL=${PACKAGE_URL}" >> release.env'
+  artifacts:
+    reports:
+      dotenv: release.env
+    paths:
+      - CooldownCraftCompanion-*.zip
+
+release_job:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs:
+    - job: build_job
+      artifacts: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+  script:
+    - echo "Creating release for version $VERSION"
   release:
     name: 'Release $VERSION'
     tag_name: 'v$VERSION'
@@ -27,8 +44,3 @@ release_job:
         - name: 'CooldownCraftCompanion-$VERSION.zip'
           url: '$PACKAGE_URL'
           link_type: 'package'
-  artifacts:
-    reports:
-      dotenv: release.env
-    paths:
-      - CooldownCraftCompanion-*.zip
