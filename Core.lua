@@ -1,11 +1,11 @@
 local ADDON_NAME, ns = ...
 
 ns.ADDON_NAME = ADDON_NAME
-ns.VERSION = "0.2.0"
+ns.VERSION = "0.2.4"
 
 local HOUR = 60 * 60
 local DAY = 24 * HOUR
-local DATABASE_VERSION = 10
+local DATABASE_VERSION = 11
 local DEFAULT_ORDER = {
     [3577] = 1,    -- Gold Bar
     [6037] = 2,    -- Truesilver Bar
@@ -21,7 +21,7 @@ local DEFAULT_ORDER = {
     [17565] = 12,  -- Transmute: Life to Earth
     [17566] = 13,  -- Transmute: Earth to Life
     [18567] = 14,  -- Salt Shaker / Refined Deeprock Salt
-    [19726] = 15,  -- Mooncloth
+    [14342] = 15,  -- Mooncloth
     [1225469] = 16, -- Dedicated Study
 }
 local DEFAULT_ITEMS = {
@@ -33,6 +33,7 @@ local DEFAULT_ITEMS = {
         profession = "Alchemy",
         reagents = "1 Iron Bar",
         recipeSource = "Alchemist Pestlezugg in Gadgetzan, or the Auction House",
+        icon = "Interface\\Icons\\INV_Ingot_03",
         enabled = true,
     },
     ["6037"] = {
@@ -43,6 +44,7 @@ local DEFAULT_ITEMS = {
         profession = "Alchemy",
         reagents = "1 Mithril Bar",
         recipeSource = "Alchemist Pestlezugg in Gadgetzan, or the Auction House",
+        icon = "Interface\\Icons\\INV_Ingot_08",
         enabled = true,
     },
     ["12360"] = {
@@ -54,10 +56,12 @@ local DEFAULT_ITEMS = {
         reagents = "1 Thorium Bar + 1 Arcane Crystal",
         recipeSource = "Alchemist Pestlezugg in Gadgetzan, or the Auction House",
         cooldownGroup = "alchemy-transmute",
+        icon = "Interface\\Icons\\INV_Misc_StoneTablet_05",
         enabled = true,
     },
     ["17559"] = {
         itemID = 17559,
+        resultItemID = 7078,
         name = "Transmute: Air to Fire",
         cooldownSeconds = 23 * HOUR,
         spellID = 17559,
@@ -66,10 +70,12 @@ local DEFAULT_ITEMS = {
         recipeSource = "Argent Dawn Quartermaster (Honored), or the Auction House",
         cooldownGroup = "alchemy-transmute",
         spellOnly = true,
+        icon = "Interface\\Icons\\Spell_Fire_Volcano",
         enabled = true,
     },
     ["17560"] = {
         itemID = 17560,
+        resultItemID = 7076,
         name = "Transmute: Fire to Earth",
         cooldownSeconds = 23 * HOUR,
         spellID = 17560,
@@ -78,10 +84,12 @@ local DEFAULT_ITEMS = {
         recipeSource = "Plugger Spazzring in Blackrock Depths, or the Auction House",
         cooldownGroup = "alchemy-transmute",
         spellOnly = true,
+        icon = "Interface\\Icons\\Spell_Nature_StrengthOfEarthTotem02",
         enabled = true,
     },
     ["17561"] = {
         itemID = 17561,
+        resultItemID = 7080,
         name = "Transmute: Earth to Water",
         cooldownSeconds = 23 * HOUR,
         spellID = 17561,
@@ -90,10 +98,12 @@ local DEFAULT_ITEMS = {
         recipeSource = "Meilosh in Felwood (Timbermaw Hold - Friendly), or the Auction House",
         cooldownGroup = "alchemy-transmute",
         spellOnly = true,
+        icon = "Interface\\Icons\\Spell_Nature_Acid_01",
         enabled = true,
     },
     ["17562"] = {
         itemID = 17562,
+        resultItemID = 7082,
         name = "Transmute: Water to Air",
         cooldownSeconds = 23 * HOUR,
         spellID = 17562,
@@ -102,10 +112,12 @@ local DEFAULT_ITEMS = {
         recipeSource = "Magnus Frostwake in Western Plaguelands, or the Auction House",
         cooldownGroup = "alchemy-transmute",
         spellOnly = true,
+        icon = "Interface\\Icons\\Spell_Nature_EarthBind",
         enabled = true,
     },
     ["17563"] = {
         itemID = 17563,
+        resultItemID = 7080,
         name = "Transmute: Undeath to Water",
         cooldownSeconds = 23 * HOUR,
         spellID = 17563,
@@ -114,10 +126,12 @@ local DEFAULT_ITEMS = {
         recipeSource = "World drop, or the Auction House",
         cooldownGroup = "alchemy-transmute",
         spellOnly = true,
+        icon = "Interface\\Icons\\Spell_Nature_Acid_01",
         enabled = true,
     },
     ["17564"] = {
         itemID = 17564,
+        resultItemID = 12808,
         name = "Transmute: Water to Undeath",
         cooldownSeconds = 23 * HOUR,
         spellID = 17564,
@@ -126,10 +140,12 @@ local DEFAULT_ITEMS = {
         recipeSource = "World drop, or the Auction House",
         cooldownGroup = "alchemy-transmute",
         spellOnly = true,
+        icon = "Interface\\Icons\\Spell_Shadow_ShadeTrueSight",
         enabled = true,
     },
     ["17565"] = {
         itemID = 17565,
+        resultItemID = 7076,
         name = "Transmute: Life to Earth",
         cooldownSeconds = 23 * HOUR,
         spellID = 17565,
@@ -138,10 +154,12 @@ local DEFAULT_ITEMS = {
         recipeSource = "World drop, or the Auction House",
         cooldownGroup = "alchemy-transmute",
         spellOnly = true,
+        icon = "Interface\\Icons\\Spell_Nature_StrengthOfEarthTotem02",
         enabled = true,
     },
     ["17566"] = {
         itemID = 17566,
+        resultItemID = 12803,
         name = "Transmute: Earth to Life",
         cooldownSeconds = 23 * HOUR,
         spellID = 17566,
@@ -150,6 +168,7 @@ local DEFAULT_ITEMS = {
         recipeSource = "World drop, or the Auction House",
         cooldownGroup = "alchemy-transmute",
         spellOnly = true,
+        icon = "Interface\\Icons\\Spell_Nature_AbolishMagic",
         enabled = true,
     },
     ["17967"] = {
@@ -160,10 +179,12 @@ local DEFAULT_ITEMS = {
         profession = "Alchemy",
         reagents = "1 Scale of Onyxia; requires Philosopher's Stone",
         recipeSource = "Alchemy Trainer",
+        icon = "Interface\\Icons\\INV_Misc_MonsterScales_07",
         enabled = true,
     },
     ["18567"] = {
         itemID = 18567,
+        resultItemID = 15844,
         name = "Salt Shaker",
         cooldownSeconds = 71 * HOUR,
         spellID = 19566,
@@ -171,16 +192,18 @@ local DEFAULT_ITEMS = {
         reagents = "1 Deeprock Salt; requires a Salt Shaker device",
         recipeSource = "Obtain a Salt Shaker from an Engineer or the Auction House",
         spellOnly = true,
+        icon = "Interface\\Icons\\INV_Egg_05",
         enabled = true,
     },
-    ["19726"] = {
-        itemID = 19726,
+    ["14342"] = {
+        itemID = 14342,
         name = "Mooncloth",
         cooldownSeconds = 95 * HOUR,
         spellID = 18560,
         profession = "Tailoring",
         reagents = "2 Felcloth at a moonwell",
         recipeSource = "Pattern: Mooncloth from Qia in Everlook, or the Auction House",
+        icon = "Interface\\Icons\\INV_Fabric_MoonRag_01",
         enabled = true,
     },
     ["251290"] = {
@@ -192,6 +215,7 @@ local DEFAULT_ITEMS = {
         reagents = "1 Heavy Thorium Bar + 1 Fel Crystal",
         recipeSource = "Rare drop from Felguard Sentinel, or Mazzogore in Hyjal, or the Auction House",
         cooldownGroup = "alchemy-transmute",
+        icon = "Interface\\Icons\\INV_Blacksmithing_70_DemonSteelBar",
         enabled = true,
     },
     ["1225469"] = {
@@ -203,6 +227,7 @@ local DEFAULT_ITEMS = {
         reagents = "None (25 sec cast)",
         recipeSource = "Legacy",
         spellOnly = true,
+        icon = "Interface\\Icons\\INV_Misc_Book_08",
         enabled = true,
     },
 }
@@ -307,7 +332,7 @@ local function ensureDatabase()
     local shouldSeedDefaults = not db.defaultsInitialized
     for itemKey, defaultItem in pairs(DEFAULT_ITEMS) do
         if type(db.items[itemKey]) ~= "table" then
-            if shouldSeedDefaults or previousVersion < 10 then
+            if shouldSeedDefaults or previousVersion < DATABASE_VERSION then
                 db.items[itemKey] = copyTable(defaultItem)
             end
         else
@@ -322,7 +347,11 @@ local function ensureDatabase()
             item.cooldownGroup = item.cooldownGroup or defaultItem.cooldownGroup
             item.spellOnly = item.spellOnly or defaultItem.spellOnly
             item.testOnly = item.testOnly or defaultItem.testOnly
-            if previousVersion < 2 and item.itemID == 19726 and item.cooldownSeconds == 4 * DAY then
+            item.resultItemID = item.resultItemID or defaultItem.resultItemID
+            if defaultItem.icon and (not item.icon or previousVersion < DATABASE_VERSION or type(item.icon) == "number" or item.itemID == 14342 or item.itemID == 17564) then
+                item.icon = defaultItem.icon
+            end
+            if previousVersion < 2 and (item.itemID == 14342 or item.itemID == 19726) and item.cooldownSeconds == 4 * DAY then
                 item.cooldownSeconds = defaultItem.cooldownSeconds
             end
             if item.itemID == 18567 and item.profession and item.profession:find("Engineering") then
@@ -422,6 +451,62 @@ function ns.GetDefinitions()
         return tostring(left.name) < tostring(right.name)
     end)
     return definitions
+end
+
+function ns.GetCraftIcon(definition)
+    if not definition then
+        return "Interface\\Icons\\INV_Misc_QuestionMark"
+    end
+
+    local itemID = tonumber(definition.resultItemID or definition.itemID)
+    local spellID = tonumber(definition.spellID)
+
+    if itemID and not definition.spellOnly then
+        if C_Item and C_Item.GetItemIconByID then
+            local ok, icon = pcall(C_Item.GetItemIconByID, itemID)
+            if ok and icon then return icon end
+        end
+        if GetItemIcon then
+            local ok, icon = pcall(GetItemIcon, itemID)
+            if ok and icon then return icon end
+        end
+        if GetItemInfo then
+            local ok, _, _, _, _, _, _, _, _, _, icon = pcall(GetItemInfo, itemID)
+            if ok and icon then return icon end
+        end
+    end
+
+    if definition.icon and definition.icon ~= "" then
+        return definition.icon
+    end
+
+    if itemID then
+        if C_Item and C_Item.GetItemIconByID then
+            local ok, icon = pcall(C_Item.GetItemIconByID, itemID)
+            if ok and icon then return icon end
+        end
+        if GetItemIcon then
+            local ok, icon = pcall(GetItemIcon, itemID)
+            if ok and icon then return icon end
+        end
+    end
+
+    if spellID then
+        if C_Spell and C_Spell.GetSpellTexture then
+            local ok, icon = pcall(C_Spell.GetSpellTexture, spellID)
+            if ok and icon then return icon end
+        end
+        if GetSpellTexture then
+            local ok, icon = pcall(GetSpellTexture, spellID)
+            if ok and icon then return icon end
+        end
+        if GetSpellInfo then
+            local ok, _, _, icon = pcall(GetSpellInfo, spellID)
+            if ok and icon then return icon end
+        end
+    end
+
+    return "Interface\\Icons\\INV_Misc_QuestionMark"
 end
 
 function ns.GetCooldown(itemID)

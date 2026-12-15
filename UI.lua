@@ -11,6 +11,12 @@ local function applySkinToButton(button)
     end
 end
 
+local function applySkinToIcon(icon, parent)
+    if skin and skin.SquareIcon and icon then
+        skin.SquareIcon(icon, parent)
+    end
+end
+
 local function applySkinToFrame(frame, isExport)
     if not skin or not frame then return end
     if skin.Shell then
@@ -58,6 +64,7 @@ local function registerEllesmereUISkin()
                 if row.google then applySkinToButton(row.google) end
                 if row.ics then applySkinToButton(row.ics) end
                 if row.reset then applySkinToButton(row.reset) end
+                if row.icon and row.iconButton then applySkinToIcon(row.icon, row.iconButton) end
             end
         end)
     end
@@ -176,40 +183,104 @@ local function clearRows()
     end
 end
 
+local function setupRowTooltip(iconButton, getDefinition)
+    if not iconButton then return end
+    iconButton:EnableMouse(true)
+    iconButton:SetScript("OnEnter", function(self)
+        local def = getDefinition and getDefinition()
+        if not def then return end
+        if GameTooltip then
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            local handled = false
+            if (def.spellOnly or not def.itemID) and def.spellID then
+                if GameTooltip.SetSpellByID then
+                    local ok = pcall(GameTooltip.SetSpellByID, GameTooltip, def.spellID)
+                    if ok then handled = true end
+                elseif GameTooltip.SetHyperlink then
+                    local ok = pcall(GameTooltip.SetHyperlink, GameTooltip, "spell:" .. tostring(def.spellID))
+                    if ok then handled = true end
+                end
+            elseif def.itemID and not def.spellOnly then
+                if GameTooltip.SetItemByID then
+                    local ok = pcall(GameTooltip.SetItemByID, GameTooltip, def.itemID)
+                    if ok then handled = true end
+                elseif GameTooltip.SetHyperlink then
+                    local ok = pcall(GameTooltip.SetHyperlink, GameTooltip, "item:" .. tostring(def.itemID))
+                    if ok then handled = true end
+                end
+            end
+            if not handled then
+                if GameTooltip.ClearLines then GameTooltip:ClearLines() end
+                GameTooltip:SetText(def.name or "Craft")
+                if def.profession then
+                    GameTooltip:AddLine(def.profession, 1, 1, 1)
+                end
+                if def.reagents then
+                    GameTooltip:AddLine("Reagents: " .. def.reagents, 0.8, 0.8, 0.8, true)
+                end
+            end
+            GameTooltip:Show()
+        end
+    end)
+    iconButton:SetScript("OnLeave", function()
+        if GameTooltip and GameTooltip.Hide then
+            GameTooltip:Hide()
+        end
+    end)
+end
+
 local function makeRow(parent, index)
     local row = CreateFrame("Frame", nil, parent)
     row:SetHeight(54)
     row:SetPoint("TOPLEFT", 0, -(index - 1) * 58)
     row:SetPoint("RIGHT", 0, 0)
 
+    local iconButton = CreateFrame("Button", nil, row)
+    iconButton:SetSize(36, 36)
+    iconButton:SetPoint("TOPLEFT", 6, -9)
+    row.iconButton = iconButton
+
+    local icon = iconButton:CreateTexture(nil, "ARTWORK")
+    icon:SetAllPoints(iconButton)
+    if icon.SetTexCoord then
+        icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    end
+    row.icon = icon
+
+    setupRowTooltip(iconButton, function()
+        return row.definition
+    end)
+
     row.name = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    row.name:SetPoint("TOPLEFT", 4, -4)
-    row.name:SetWidth(250)
+    row.name:SetPoint("TOPLEFT", 50, -8)
+    row.name:SetWidth(270)
     row.name:SetJustifyH("LEFT")
 
     row.status = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    row.status:SetPoint("TOPLEFT", 4, -23)
-    row.status:SetWidth(300)
+    row.status:SetPoint("TOPLEFT", 50, -28)
+    row.status:SetWidth(290)
     row.status:SetJustifyH("LEFT")
 
     row.google = createButton(row, "Google", 72)
-    row.google:SetPoint("TOPRIGHT", -156, -6)
+    row.google:SetPoint("TOPRIGHT", -156, -15)
     row.google:SetScript("OnClick", function()
         ns.ShowGoogle(row.itemID)
     end)
 
     row.ics = createButton(row, "ICS", 58)
-    row.ics:SetPoint("TOPRIGHT", -92, -6)
+    row.ics:SetPoint("TOPRIGHT", -92, -15)
     row.ics:SetScript("OnClick", function()
         ns.ShowICS(row.itemID)
     end)
 
     row.reset = createButton(row, "Reset", 58)
-    row.reset:SetPoint("TOPRIGHT", -28, -6)
+    row.reset:SetPoint("TOPRIGHT", -28, -15)
     row.reset:SetScript("OnClick", function()
         ns.ResetCooldown(row.itemID)
         ns.RefreshUI()
     end)
+
+    applySkinToIcon(row.icon, row.iconButton)
 
     rows[index] = row
     return row
@@ -238,7 +309,14 @@ local function refreshRows()
     mainFrame.content:SetHeight(contentHeight)
     for index, definition in ipairs(definitions) do
         local row = makeRow(mainFrame.content, index)
+        row.definition = definition
         row.itemID = definition.itemID
+        if row.icon and ns.GetCraftIcon then
+            local iconTexture = ns.GetCraftIcon(definition)
+            if iconTexture and row.icon.SetTexture then
+                row.icon:SetTexture(iconTexture)
+            end
+        end
         row.name:SetText(string.format(
             "%s%s |cffaaaaaa(%s)|r",
             definition.testOnly and "|cffffff00[TEST]|r " or "",
