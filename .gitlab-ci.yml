@@ -1,0 +1,26 @@
+stages:
+  - release
+
+release_job:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+  before_script:
+    - apk add --no-cache zip sed grep
+  script:
+    - 'VERSION=$(grep -i "^## *Version:" CooldownCraftCompanion.toc | sed -E "s/## *Version: *//I" | tr -d "\r")'
+    - 'echo "Building release for version ${VERSION}"'
+    - mkdir -p CooldownCraftCompanion
+    - cp CooldownCraftCompanion.toc Core.lua UI.lua README.md LICENSE.md CooldownCraftCompanion/ 2>/dev/null || cp CooldownCraftCompanion.toc Core.lua UI.lua README.md CooldownCraftCompanion/
+    - 'zip -r "CooldownCraftCompanion-${VERSION}.zip" CooldownCraftCompanion'
+    - 'echo "VERSION=${VERSION}" >> release.env'
+  release:
+    name: 'Release $VERSION'
+    tag_name: 'v$VERSION'
+    description: 'Release of CooldownCraftCompanion v$VERSION'
+  artifacts:
+    reports:
+      dotenv: release.env
+    paths:
+      - CooldownCraftCompanion-*.zip
