@@ -5,7 +5,17 @@ ns.VERSION = "0.2.0"
 
 local HOUR = 60 * 60
 local DAY = 24 * HOUR
-local DATABASE_VERSION = 8
+local DATABASE_VERSION = 9
+local DEFAULT_ORDER = {
+    [12360] = 1,   -- Arcanite Bar
+    [3577] = 2,    -- Gold Bar
+    [6037] = 3,    -- Truesilver Bar
+    [17967] = 4,   -- Refined Scale of Onyxia
+    [251290] = 5,  -- Legionite Bar
+    [18567] = 6,   -- Salt Shaker / Refined Deeprock Salt
+    [19726] = 7,   -- Mooncloth
+    [1225469] = 8, -- Dedicated Study
+}
 local DEFAULT_ITEMS = {
     ["3577"] = {
         itemID = 3577,
@@ -85,7 +95,7 @@ local DEFAULT_ITEMS = {
         name = "Dedicated Study",
         cooldownSeconds = 23 * HOUR,
         spellID = 1225469,
-        profession = "Professions",
+        profession = "Legacy",
         reagents = "None (25 sec cast)",
         recipeSource = "Legacy",
         spellOnly = true,
@@ -193,7 +203,7 @@ local function ensureDatabase()
     local shouldSeedDefaults = not db.defaultsInitialized
     for itemKey, defaultItem in pairs(DEFAULT_ITEMS) do
         if type(db.items[itemKey]) ~= "table" then
-            if shouldSeedDefaults or previousVersion < 8 then
+            if shouldSeedDefaults or previousVersion < 9 then
                 db.items[itemKey] = copyTable(defaultItem)
             end
         else
@@ -212,6 +222,9 @@ local function ensureDatabase()
                 item.cooldownSeconds = defaultItem.cooldownSeconds
             end
             if item.itemID == 18567 and item.profession and item.profession:find("Engineering") then
+                item.profession = defaultItem.profession
+            end
+            if item.itemID == 1225469 and (not item.profession or item.profession == "Professions") then
                 item.profession = defaultItem.profession
             end
             if item.enabled == nil then
@@ -276,6 +289,14 @@ end
 
 ns.GetDefinition = getDefinition
 
+local function getDefinitionOrder(definition)
+    local itemID = tonumber(definition and definition.itemID)
+    if itemID and DEFAULT_ORDER[itemID] then
+        return DEFAULT_ORDER[itemID]
+    end
+    return 999
+end
+
 function ns.GetDefinitions()
     local definitions = {}
     if not ns.initialized then
@@ -289,6 +310,11 @@ function ns.GetDefinitions()
     end
 
     table.sort(definitions, function(left, right)
+        local orderLeft = getDefinitionOrder(left)
+        local orderRight = getDefinitionOrder(right)
+        if orderLeft ~= orderRight then
+            return orderLeft < orderRight
+        end
         return tostring(left.name) < tostring(right.name)
     end)
     return definitions

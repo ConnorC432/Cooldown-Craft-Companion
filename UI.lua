@@ -220,6 +220,13 @@ local function refreshRows()
         return
     end
 
+    if mainFrame.subtitle then
+        mainFrame.subtitle:SetText(string.format(
+            "Character: %s. Calendar exports are copied manually for safety.",
+            ns.GetCharacterName()
+        ))
+    end
+
     clearRows()
     local definitions = ns.GetDefinitions()
     local activeByID = {}
@@ -284,6 +291,7 @@ local function createMainFrame()
         ns.GetCharacterName()
     ))
     subtitle:SetTextColor(0.8, 0.8, 0.8)
+    mainFrame.subtitle = subtitle
 
     local scroll = CreateFrame("ScrollFrame", nil, mainFrame, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 16, -68)
@@ -358,6 +366,28 @@ local function showMainFrame()
     refreshRows()
 end
 
+local function toggleMainFrame()
+    if mainFrame and mainFrame:IsShown() then
+        mainFrame:Hide()
+    else
+        showMainFrame()
+    end
+end
+
+ns.ShowUI = showMainFrame
+ns.ToggleUI = toggleMainFrame
+_G["CooldownCraftCompanion_ToggleUI"] = toggleMainFrame
+CooldownCraftCompanion_ToggleUI = toggleMainFrame
+
+_G["BINDING_HEADER_COOLDOWNCRAFT"] = "Cooldown Craft Companion"
+_G["BINDING_NAME_COOLDOWNCRAFT_TOGGLE"] = "Toggle Window"
+_G["BINDING_CATEGORY_COOLDOWNCRAFT"] = "Cooldown Craft Companion"
+_G["HEADER_COOLDOWNCRAFT"] = "Cooldown Craft Companion"
+_G["COOLDOWNCRAFT_TOGGLE"] = "Toggle Window"
+BINDING_HEADER_COOLDOWNCRAFT = "Cooldown Craft Companion"
+BINDING_NAME_COOLDOWNCRAFT_TOGGLE = "Toggle Window"
+HEADER_COOLDOWNCRAFT = "Cooldown Craft Companion"
+
 local function parseWords(message)
     local words = {}
     for word in tostring(message or ""):gmatch("%S+") do
@@ -368,6 +398,7 @@ end
 
 local function printHelp()
     ns.Print("/cc show - open the cooldown window")
+    ns.Print("/cc toggle - toggle the cooldown window")
     ns.Print("/cc ready - list tracked cooldowns")
     ns.Print("/cc google [itemID] - show a Google Calendar link")
     ns.Print("/cc ics [itemID] - show an iCalendar export")
@@ -395,6 +426,8 @@ local function handleCommand(message)
         printHelp()
     elseif command == "show" or command == "open" then
         showMainFrame()
+    elseif command == "toggle" then
+        toggleMainFrame()
     elseif command == "ready" or command == "list" then
         local active = ns.GetActiveCooldowns()
         if #active == 0 then

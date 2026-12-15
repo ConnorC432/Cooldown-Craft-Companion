@@ -1,0 +1,5 @@
+<Bindings>
+	<Binding name="COOLDOWNCRAFT_TOGGLE" header="COOLDOWNCRAFT" category="Cooldown Craft Companion">
+		if CooldownCraftCompanion_ToggleUI then CooldownCraftCompanion_ToggleUI() end
+	</Binding>
+</Bindings>

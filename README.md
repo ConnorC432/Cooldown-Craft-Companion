@@ -28,6 +28,12 @@ or
 ```text
 /cc show
 ```
+or
+```text
+/cc toggle
+```
+
+You can bind a key to toggle the window in World of Warcraft's **Key Bindings** menu (under the **Cooldown Craft Companion** category).
 
 The window lists your active cooldowns, shows how much time is remaining, and gives you buttons to export calendar reminders or reset timers.
 
@@ -36,12 +42,14 @@ The window lists your active cooldowns, shows how much time is remaining, and gi
 | Command                              | Description                                                 |
 |:-------------------------------------|:------------------------------------------------------------|
 | `/cc` or `/cc show`                  | Open the main cooldown tracker window                       |
+| `/cc toggle`                         | Toggle open/close the main cooldown tracker window          |
 | `/cc ready`                          | Print all active cooldowns and ready times to chat          |
 | `/cc google [item]`                  | Generate a Google Calendar link for a craft                 |
 | `/cc ics [item]`                     | Generate an iCalendar (`.ics`) export for your calendar app |
 | `/cc add <itemID> <hours> [spellID]` | Track a custom craft cooldown                               |
 | `/cc remove <itemID>`                | Stop tracking a custom item                                 |
 | `/cc reset <itemID>`                 | Clear the active cooldown for an item                       |
+| `/cc reset all`                      | Clear all active cooldowns on the current character         |
 | `/cc mark <itemID>`                  | Manually start a cooldown timer for an item                 |
 
 ### Exporting to Your Calendar
