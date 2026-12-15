@@ -5,7 +5,7 @@ ns.VERSION = "0.2.0"
 
 local HOUR = 60 * 60
 local DAY = 24 * HOUR
-local DATABASE_VERSION = 7
+local DATABASE_VERSION = 8
 local DEFAULT_ITEMS = {
     ["3577"] = {
         itemID = 3577,
@@ -36,6 +36,16 @@ local DEFAULT_ITEMS = {
         reagents = "1 Thorium Bar + 1 Arcane Crystal",
         recipeSource = "Alchemist Pestlezugg in Gadgetzan, or the Auction House",
         cooldownGroup = "alchemy-transmute",
+        enabled = true,
+    },
+    ["17967"] = {
+        itemID = 17967,
+        name = "Refined Scale of Onyxia",
+        cooldownSeconds = 2 * HOUR,
+        spellID = 22430,
+        profession = "Alchemy",
+        reagents = "1 Scale of Onyxia; requires Philosopher's Stone",
+        recipeSource = "Alchemy Trainer",
         enabled = true,
     },
     ["18567"] = {
@@ -183,7 +193,7 @@ local function ensureDatabase()
     local shouldSeedDefaults = not db.defaultsInitialized
     for itemKey, defaultItem in pairs(DEFAULT_ITEMS) do
         if type(db.items[itemKey]) ~= "table" then
-            if shouldSeedDefaults or previousVersion < 7 then
+            if shouldSeedDefaults or previousVersion < 8 then
                 db.items[itemKey] = copyTable(defaultItem)
             end
         else

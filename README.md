@@ -53,14 +53,15 @@ The window lists your active cooldowns, shows how much time is remaining, and gi
 
 The addon comes pre-configured with common profession cooldowns:
 
-| Craft                     | Profession     |   Cooldown |
-|:--------------------------|:---------------|-----------:|
-| **Arcanite Bar**          | Alchemy        |   47 hours |
-| **Gold Bar**              | Alchemy        |     1 hour |
-| **Truesilver Bar**        | Alchemy        |     1 hour |
-| **Legionite Bar**         | Alchemy        |   47 hours |
-| **Refined Deeprock Salt** | Leatherworking |   71 hours |
-| **Mooncloth**             | Tailoring      |   95 hours |
-| **Dedicated Study**       | Legacy         |   23 hours |
+| Craft                       | Profession     |   Cooldown |
+|:----------------------------|:---------------|-----------:|
+| **Arcanite Bar**            | Alchemy        |   47 hours |
+| **Gold Bar**                | Alchemy        |     1 hour |
+| **Truesilver Bar**          | Alchemy        |     1 hour |
+| **Refined Scale of Onyxia** | Alchemy        |    2 hours |
+| **Legionite Bar**           | Alchemy        |   47 hours |
+| **Refined Deeprock Salt**   | Leatherworking |   71 hours |
+| **Mooncloth**               | Tailoring      |   95 hours |
+| **Dedicated Study**         | Legacy         |   23 hours |
 
 *Note: Arcanite Bar and Legionite Bar share the Alchemy transmute cooldown, so crafting either one will track the shared timer.*
