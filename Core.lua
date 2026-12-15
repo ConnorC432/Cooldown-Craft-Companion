@@ -525,6 +525,24 @@ function ns.ResetCooldown(itemID)
     return true
 end
 
+function ns.ResetAllCooldowns()
+    if not ns.initialized or not ns.character then
+        return false
+    end
+    if type(ns.character.cooldowns) == "table" then
+        for k in pairs(ns.character.cooldowns) do
+            ns.character.cooldowns[k] = nil
+        end
+    end
+    if type(ns.character.cooldownGroups) == "table" then
+        for k in pairs(ns.character.cooldownGroups) do
+            ns.character.cooldownGroups[k] = nil
+        end
+    end
+    notifyChanged()
+    return true
+end
+
 function ns.RecordCraft(itemID, source)
     itemID = tonumber(itemID)
     local definition = getDefinition(itemID)

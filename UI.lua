@@ -43,6 +43,7 @@ local function registerEllesmereUISkin()
                 applySkinToFrame(mainFrame, false)
                 if mainFrame.googleAll then applySkinToButton(mainFrame.googleAll) end
                 if mainFrame.icsAll then applySkinToButton(mainFrame.icsAll) end
+                if mainFrame.resetAll then applySkinToButton(mainFrame.resetAll) end
                 if mainFrame.close then applySkinToButton(mainFrame.close) end
             end
             if exportFrame then
@@ -314,6 +315,14 @@ local function createMainFrame()
     end)
     mainFrame.icsAll = icsAll
 
+    local resetAll = createButton(mainFrame, "Reset all", 84)
+    resetAll:SetPoint("LEFT", icsAll, "RIGHT", 8, 0)
+    resetAll:SetScript("OnClick", function()
+        ns.ResetAllCooldowns()
+        ns.RefreshUI()
+    end)
+    mainFrame.resetAll = resetAll
+
     local close = createButton(mainFrame, "Close", 84)
     close:SetPoint("BOTTOMRIGHT", -16, 22)
     close:SetScript("OnClick", function()
@@ -426,11 +435,16 @@ local function handleCommand(message)
             ns.Print("That item is not tracked.")
         end
     elseif command == "reset" then
-        local itemID = ns.FindItemID(words[2])
-        if itemID and ns.ResetCooldown(itemID) then
-            ns.Print("Cooldown reset for item " .. tostring(itemID) .. ".")
+        if words[2] and words[2]:lower() == "all" then
+            ns.ResetAllCooldowns()
+            ns.Print("All cooldowns reset.")
         else
-            ns.Print("That item is not tracked.")
+            local itemID = ns.FindItemID(words[2])
+            if itemID and ns.ResetCooldown(itemID) then
+                ns.Print("Cooldown reset for item " .. tostring(itemID) .. ".")
+            else
+                ns.Print("That item is not tracked.")
+            end
         end
     elseif command == "mark" then
         local itemID = ns.FindItemID(words[2])
