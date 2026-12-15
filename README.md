@@ -61,15 +61,23 @@ The window lists your active cooldowns, shows how much time is remaining, and gi
 
 The addon comes pre-configured with common profession cooldowns:
 
-| Craft                       | Profession     |   Cooldown |
-|:----------------------------|:---------------|-----------:|
-| **Arcanite Bar**            | Alchemy        |   47 hours |
-| **Gold Bar**                | Alchemy        |     1 hour |
-| **Truesilver Bar**          | Alchemy        |     1 hour |
-| **Refined Scale of Onyxia** | Alchemy        |    2 hours |
-| **Legionite Bar**           | Alchemy        |   47 hours |
-| **Refined Deeprock Salt**   | Leatherworking |   71 hours |
-| **Mooncloth**               | Tailoring      |   95 hours |
-| **Dedicated Study**         | Legacy         |   23 hours |
+| Craft                           | Profession     |   Cooldown |
+|:--------------------------------|:---------------|-----------:|
+| **Gold Bar**                    | Alchemy        |     1 hour |
+| **Truesilver Bar**              | Alchemy        |     1 hour |
+| **Refined Scale of Onyxia**     | Alchemy        |    2 hours |
+| **Arcanite Bar**                | Alchemy        |   47 hours |
+| **Legionite Bar**               | Alchemy        |   47 hours |
+| **Transmute: Air to Fire**      | Alchemy        |   23 hours |
+| **Transmute: Fire to Earth**    | Alchemy        |   23 hours |
+| **Transmute: Earth to Water**   | Alchemy        |   23 hours |
+| **Transmute: Water to Air**     | Alchemy        |   23 hours |
+| **Transmute: Undeath to Water** | Alchemy        |   23 hours |
+| **Transmute: Water to Undeath** | Alchemy        |   23 hours |
+| **Transmute: Life to Earth**    | Alchemy        |   23 hours |
+| **Transmute: Earth to Life**    | Alchemy        |   23 hours |
+| **Refined Deeprock Salt**       | Leatherworking |   71 hours |
+| **Mooncloth**                   | Tailoring      |   95 hours |
+| **Dedicated Study**             | Legacy         |   23 hours |
 
-*Note: Arcanite Bar and Legionite Bar share the Alchemy transmute cooldown, so crafting either one will track the shared timer.*
+*Note: Arcanite Bar, Legionite Bar, and Essence Transmutes share the Alchemy transmute cooldown, so crafting any of them will track the shared timer.*

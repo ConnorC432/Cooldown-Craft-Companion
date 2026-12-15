@@ -5,16 +5,24 @@ ns.VERSION = "0.2.0"
 
 local HOUR = 60 * 60
 local DAY = 24 * HOUR
-local DATABASE_VERSION = 9
+local DATABASE_VERSION = 10
 local DEFAULT_ORDER = {
-    [12360] = 1,   -- Arcanite Bar
-    [3577] = 2,    -- Gold Bar
-    [6037] = 3,    -- Truesilver Bar
-    [17967] = 4,   -- Refined Scale of Onyxia
+    [3577] = 1,    -- Gold Bar
+    [6037] = 2,    -- Truesilver Bar
+    [17967] = 3,   -- Refined Scale of Onyxia
+    [12360] = 4,   -- Arcanite Bar
     [251290] = 5,  -- Legionite Bar
-    [18567] = 6,   -- Salt Shaker / Refined Deeprock Salt
-    [19726] = 7,   -- Mooncloth
-    [1225469] = 8, -- Dedicated Study
+    [17559] = 6,   -- Transmute: Air to Fire
+    [17560] = 7,   -- Transmute: Fire to Earth
+    [17561] = 8,   -- Transmute: Earth to Water
+    [17562] = 9,   -- Transmute: Water to Air
+    [17563] = 10,  -- Transmute: Undeath to Water
+    [17564] = 11,  -- Transmute: Water to Undeath
+    [17565] = 12,  -- Transmute: Life to Earth
+    [17566] = 13,  -- Transmute: Earth to Life
+    [18567] = 14,  -- Salt Shaker / Refined Deeprock Salt
+    [19726] = 15,  -- Mooncloth
+    [1225469] = 16, -- Dedicated Study
 }
 local DEFAULT_ITEMS = {
     ["3577"] = {
@@ -46,6 +54,102 @@ local DEFAULT_ITEMS = {
         reagents = "1 Thorium Bar + 1 Arcane Crystal",
         recipeSource = "Alchemist Pestlezugg in Gadgetzan, or the Auction House",
         cooldownGroup = "alchemy-transmute",
+        enabled = true,
+    },
+    ["17559"] = {
+        itemID = 17559,
+        name = "Transmute: Air to Fire",
+        cooldownSeconds = 23 * HOUR,
+        spellID = 17559,
+        profession = "Alchemy",
+        reagents = "1 Essence of Air; requires Philosopher's Stone",
+        recipeSource = "Argent Dawn Quartermaster (Honored), or the Auction House",
+        cooldownGroup = "alchemy-transmute",
+        spellOnly = true,
+        enabled = true,
+    },
+    ["17560"] = {
+        itemID = 17560,
+        name = "Transmute: Fire to Earth",
+        cooldownSeconds = 23 * HOUR,
+        spellID = 17560,
+        profession = "Alchemy",
+        reagents = "1 Essence of Fire; requires Philosopher's Stone",
+        recipeSource = "Plugger Spazzring in Blackrock Depths, or the Auction House",
+        cooldownGroup = "alchemy-transmute",
+        spellOnly = true,
+        enabled = true,
+    },
+    ["17561"] = {
+        itemID = 17561,
+        name = "Transmute: Earth to Water",
+        cooldownSeconds = 23 * HOUR,
+        spellID = 17561,
+        profession = "Alchemy",
+        reagents = "1 Essence of Earth; requires Philosopher's Stone",
+        recipeSource = "Meilosh in Felwood (Timbermaw Hold - Friendly), or the Auction House",
+        cooldownGroup = "alchemy-transmute",
+        spellOnly = true,
+        enabled = true,
+    },
+    ["17562"] = {
+        itemID = 17562,
+        name = "Transmute: Water to Air",
+        cooldownSeconds = 23 * HOUR,
+        spellID = 17562,
+        profession = "Alchemy",
+        reagents = "1 Essence of Water; requires Philosopher's Stone",
+        recipeSource = "Magnus Frostwake in Western Plaguelands, or the Auction House",
+        cooldownGroup = "alchemy-transmute",
+        spellOnly = true,
+        enabled = true,
+    },
+    ["17563"] = {
+        itemID = 17563,
+        name = "Transmute: Undeath to Water",
+        cooldownSeconds = 23 * HOUR,
+        spellID = 17563,
+        profession = "Alchemy",
+        reagents = "1 Essence of Undeath; requires Philosopher's Stone",
+        recipeSource = "World drop, or the Auction House",
+        cooldownGroup = "alchemy-transmute",
+        spellOnly = true,
+        enabled = true,
+    },
+    ["17564"] = {
+        itemID = 17564,
+        name = "Transmute: Water to Undeath",
+        cooldownSeconds = 23 * HOUR,
+        spellID = 17564,
+        profession = "Alchemy",
+        reagents = "1 Essence of Water; requires Philosopher's Stone",
+        recipeSource = "World drop, or the Auction House",
+        cooldownGroup = "alchemy-transmute",
+        spellOnly = true,
+        enabled = true,
+    },
+    ["17565"] = {
+        itemID = 17565,
+        name = "Transmute: Life to Earth",
+        cooldownSeconds = 23 * HOUR,
+        spellID = 17565,
+        profession = "Alchemy",
+        reagents = "1 Living Essence; requires Philosopher's Stone",
+        recipeSource = "World drop, or the Auction House",
+        cooldownGroup = "alchemy-transmute",
+        spellOnly = true,
+        enabled = true,
+    },
+    ["17566"] = {
+        itemID = 17566,
+        name = "Transmute: Earth to Life",
+        cooldownSeconds = 23 * HOUR,
+        spellID = 17566,
+        profession = "Alchemy",
+        reagents = "1 Essence of Earth; requires Philosopher's Stone",
+        recipeSource = "World drop, or the Auction House",
+        cooldownGroup = "alchemy-transmute",
+        spellOnly = true,
         enabled = true,
     },
     ["17967"] = {
@@ -203,7 +307,7 @@ local function ensureDatabase()
     local shouldSeedDefaults = not db.defaultsInitialized
     for itemKey, defaultItem in pairs(DEFAULT_ITEMS) do
         if type(db.items[itemKey]) ~= "table" then
-            if shouldSeedDefaults or previousVersion < 9 then
+            if shouldSeedDefaults or previousVersion < 10 then
                 db.items[itemKey] = copyTable(defaultItem)
             end
         else
