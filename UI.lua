@@ -44,6 +44,12 @@ local function showExport(title, content)
         help:SetText("Select the text, press Ctrl+C, then paste it into your browser or a .ics file.")
         help:SetTextColor(0.8, 0.8, 0.8)
 
+        local icon = exportFrame:CreateTexture(nil, "ARTWORK")
+        icon:SetSize(18, 18)
+        icon:SetPoint("TOPLEFT", 8, -6)
+        icon:SetTexture("Interface\\AddOns\\CooldownCraftCompanion\\icon.png")
+        exportFrame.icon = icon
+
         local scroll = CreateFrame("ScrollFrame", nil, exportFrame, "UIPanelScrollFrameTemplate")
         scroll:SetPoint("TOPLEFT", 16, -62)
         scroll:SetPoint("BOTTOMRIGHT", -34, 48)
@@ -194,6 +200,12 @@ local function createMainFrame()
     mainFrame:Hide()
 
     setFrameTitle(mainFrame, "Cooldown Craft Companion")
+
+    local icon = mainFrame:CreateTexture(nil, "ARTWORK")
+    icon:SetSize(18, 18)
+    icon:SetPoint("TOPLEFT", 8, -6)
+    icon:SetTexture("Interface\\AddOns\\CooldownCraftCompanion\\icon.png")
+    mainFrame.icon = icon
 
     local subtitle = mainFrame:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     subtitle:SetPoint("TOPLEFT", 16, -38)

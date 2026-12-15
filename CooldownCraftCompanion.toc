@@ -2,7 +2,8 @@
 ## Title: Cooldown Craft Companion
 ## Notes: Tracks cooldown crafts and exports calendar reminders.
 ## Author: ConnorC432
-## Version: 0.1.0
+## Version: 0.1.1
+## IconTexture: Interface\AddOns\CooldownCraftCompanion\icon.png
 ## SavedVariables: CooldownCraftDB
 ## AllowLoadGameType: Camelot
 

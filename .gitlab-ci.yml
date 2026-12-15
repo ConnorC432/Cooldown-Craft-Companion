@@ -13,7 +13,7 @@ build_job:
     - 'VERSION=$(grep -i "^## *Version:" CooldownCraftCompanion.toc | sed -E "s/## *Version: *//I" | tr -d "\r")'
     - 'echo "Building release for version ${VERSION}"'
     - mkdir -p CooldownCraftCompanion
-    - cp CooldownCraftCompanion.toc Core.lua UI.lua README.md LICENSE.md CooldownCraftCompanion/ 2>/dev/null || cp CooldownCraftCompanion.toc Core.lua UI.lua README.md CooldownCraftCompanion/
+    - cp CooldownCraftCompanion.toc Core.lua UI.lua README.md LICENSE.md icon.png icon.tga CooldownCraftCompanion/ 2>/dev/null || cp CooldownCraftCompanion.toc Core.lua UI.lua README.md LICENSE.md icon.png CooldownCraftCompanion/ 2>/dev/null || cp CooldownCraftCompanion.toc Core.lua UI.lua README.md CooldownCraftCompanion/
     - 'zip -r "CooldownCraftCompanion-${VERSION}.zip" CooldownCraftCompanion'
     - 'PACKAGE_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/CooldownCraftCompanion/${VERSION}/CooldownCraftCompanion-${VERSION}.zip"'
     - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "CooldownCraftCompanion-${VERSION}.zip" "${PACKAGE_URL}"'
