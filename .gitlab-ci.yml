@@ -7,18 +7,26 @@ release_job:
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
   before_script:
-    - apk add --no-cache zip sed grep
+    - apk add --no-cache zip sed grep curl
   script:
     - 'VERSION=$(grep -i "^## *Version:" CooldownCraftCompanion.toc | sed -E "s/## *Version: *//I" | tr -d "\r")'
     - 'echo "Building release for version ${VERSION}"'
     - mkdir -p CooldownCraftCompanion
     - cp CooldownCraftCompanion.toc Core.lua UI.lua README.md LICENSE.md CooldownCraftCompanion/ 2>/dev/null || cp CooldownCraftCompanion.toc Core.lua UI.lua README.md CooldownCraftCompanion/
     - 'zip -r "CooldownCraftCompanion-${VERSION}.zip" CooldownCraftCompanion'
+    - 'PACKAGE_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/CooldownCraftCompanion/${VERSION}/CooldownCraftCompanion-${VERSION}.zip"'
+    - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "CooldownCraftCompanion-${VERSION}.zip" "${PACKAGE_URL}"'
     - 'echo "VERSION=${VERSION}" >> release.env'
+    - 'echo "PACKAGE_URL=${PACKAGE_URL}" >> release.env'
   release:
     name: 'Release $VERSION'
     tag_name: 'v$VERSION'
     description: 'Release of CooldownCraftCompanion v$VERSION'
+    assets:
+      links:
+        - name: 'CooldownCraftCompanion-$VERSION.zip'
+          url: '$PACKAGE_URL'
+          link_type: 'package'
   artifacts:
     reports:
       dotenv: release.env
